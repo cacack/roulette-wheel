@@ -64,6 +64,28 @@ jobs:
           name: ${{ matrix.binary }}
           path: dist/${{ matrix.binary }}
 
+  # The single required check. A matrix fans out into one check per entry,
+  # whose names change with the matrix; this gives the ruleset one stable name.
+  ci-success:
+    name: CI Success
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [build]
+    if: always()
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - name: Check all jobs passed
+        run: |
+          if [[ "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}" == "true" ]]; then
+            echo "Some jobs failed or were cancelled"
+            exit 1
+          fi
+          echo "All CI jobs passed"
+
   release:
     needs: build
     if: startsWith(github.ref, 'refs/tags/v')
