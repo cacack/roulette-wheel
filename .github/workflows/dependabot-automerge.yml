@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   automerge:
-    uses: cacack/workflows/.github/workflows/dependabot-automerge.yml@48676c738ce02a31811733fcb69236c5220dc665 # v2.5.0
+    uses: cacack/workflows/.github/workflows/dependabot-automerge.yml@54c971f04a8ea6cbb11cb3230c46e2e475d1f47a # v2.5.1
     with:
       # Explicit because it is a hard constraint here rather than a preference:
       # the branch ruleset on main allows merge commits only.
